@@ -1,0 +1,21 @@
+{
+  "type": "comparison",
+  "title": "两组数据比较",
+  "labels": [
+    "Q heads",
+    "KV heads"
+  ],
+  "left": [
+    8,
+    8
+  ],
+  "right": [
+    8,
+    2
+  ],
+  "series": [
+    "MHA",
+    "GQA"
+  ],
+  "note": "固定查询头数量，对比 KV 头数量。示例不代表实测速度。"
+}

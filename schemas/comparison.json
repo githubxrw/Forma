@@ -1,0 +1,132 @@
+{
+  "type": "object",
+  "required": [
+    "type",
+    "title",
+    "labels",
+    "left",
+    "right",
+    "series"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "const": "comparison"
+    },
+    "labels": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 18
+      },
+      "minItems": 2,
+      "maxItems": 9
+    },
+    "left": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1000
+      },
+      "minItems": 2,
+      "maxItems": 9
+    },
+    "right": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1000
+      },
+      "minItems": 2,
+      "maxItems": 9
+    },
+    "series": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "formula": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 280
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "lang": {
+      "enum": [
+        "zh",
+        "en"
+      ]
+    },
+    "step": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "theme": {
+      "enum": [
+        "auto",
+        "dark",
+        "light"
+      ]
+    },
+    "quality": {
+      "enum": [
+        "auto",
+        "fast",
+        "balanced",
+        "high"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "intuition",
+        "principle",
+        "experiment",
+        "engineering",
+        "research"
+      ]
+    },
+    "layout": {
+      "enum": [
+        "reading",
+        "focus",
+        "article",
+        "linked",
+        "compare",
+        "slides"
+      ]
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 999999
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    }
+  }
+}
