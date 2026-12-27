@@ -1,115 +1,113 @@
+**English** · [简体中文](README.zh-CN.md)
+
 # Forma
 
-**让公式里的每一步都看得见。** Forma 是一个可视化教学 Skill，也可以作为独立命令行工具使用。它把结构化数据渲染成可离线打开的 HTML 实验、PNG 图解或 SVG 图形。
+**Follow the numbers from input to output.** Forma is a teaching skill for AI coding assistants. Turn technical questions into inline explanations, precise diagrams and interactive experiments that open offline.
 
-*Interactive visual explanations for AI assistants and the command line.* [English quick start](#english-quick-start)
+[Installation](#installation) · [Usage](#usage) · [Examples](#examples) · [Troubleshooting](#troubleshooting)
 
-[安装](#安装) · [使用](#使用) · [示例库](#示例库) · [常见问题](#常见问题)
+![Matrix multiplication from paired factors to the final cell](docs/previews/matrix.gif)
 
-![矩阵乘法动画，从行列取数、配对相乘、累加到写回结果格](docs/previews/matrix.gif)
+Watch the top-left cell. The blue row supplies 1, 2 and 3. The green column supplies 2, 0 and 1. The products are 2, 0 and 3, so the cell receives 5. This accelerated GIF samples the actual browser animation. In the interactive lesson, change the first 1 to 7 and watch the result become 17.
 
-**先看左上角的结果格。** 蓝色行取出 1、2、3，绿色列取出 2、0、1。三个乘积依次是 2、0、3，最后把 5 写回结果矩阵。上图是从浏览器实际渲染的推导步骤采样制作的加速 GIF。安装后打开 HTML，可以停在任一步，把第一个 1 改成 7，观察结果变成 17。
+## More experiments
 
-## 更多实验
-
-点击截图可查看原图。每张图下方的 JSON 都能用同一条命令渲染。
-
-| 缩放点积注意力 | 梯度下降 |
+| Scaled dot-product attention | Gradient descent |
 | --- | --- |
-| [![注意力权重与三维向量](docs/previews/attention.png)](docs/previews/attention.png) | [![两种学习率的下降轨迹](docs/previews/gradient.png)](docs/previews/gradient.png) |
-| [attention.json](examples/attention.json) · 降低温度 T，观察权重如何集中。 | [gradient.json](examples/gradient.json) · 从同一点出发，比较两条路径何时跨过最低点。 |
+| [![Attention weights and 3D vectors](docs/previews/attention.png)](docs/previews/attention.png) | [![Two learning rates](docs/previews/gradient.png)](docs/previews/gradient.png) |
+| [attention.json](examples/attention.json) · Lower temperature T and watch the weights concentrate. | [gradient.json](examples/gradient.json) · Compare which path crosses the minimum. |
 
 <details>
-<summary>三维坐标变换 · 为什么点没动，坐标却变了？</summary>
+<summary>3D coordinates · Why can a fixed point have changing coordinates?</summary>
 
-![固定点和可变曲面](docs/previews/surface.png)
+![Fixed point and curved surface](docs/previews/surface.png)
 
-打开 [surface.json](examples/surface.json) 对应的实验。固定 P = (0.6, 0.4, 0.52)，将 α 调到 1，此时 w = 0.52 − α(0.6² + 0.4²) = 0。旋转视角验证点与曲面的关系。
+In [surface.json](examples/surface.json), keep P = (0.6, 0.4, 0.52) fixed. Set α to 1. Now w = 0.52 − α(0.6² + 0.4²) = 0. Rotate the camera to see where the point meets the surface.
 
 </details>
 
-## 安装
+## Installation
 
-需要 Git、Node.js 22 或更高版本和 npm。建议使用 Chrome、Edge 或 Chromium。首次安装需要联网下载依赖，生成的独立 HTML 可离线使用。三维场景需要 WebGL 2。使用 CLI 不需要模型账号或 API Key。
+Install Git, Node.js 22+ and npm. The first build downloads dependencies. Generated HTML runs offline. Interactive 3D requires WebGL 2.
 
-### 选项 A · 安装为 Codex 用户级 Skill
+### Choose your harness
 
-**Windows PowerShell**
+Copy one relative path and paste it at the prompt in the commands below. Paths start at your home directory. Omit quotes, drive letters and the leading tilde.
+
+| Harness | User-level installation path |
+| --- | --- |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/forma` |
+| [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/forma` |
+| [Gemini CLI](https://geminicli.com/docs/cli/using-agent-skills/) | `.gemini/skills/forma` |
+| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) | `.copilot/skills/forma` |
+| [OpenCode](https://opencode.ai/docs/skills/) | `.config/opencode/skills/forma` |
+
+Some hosts share `.agents/skills`. If a copy already works in `~/.codex/skills/forma` or another location, [update it](#updates) to avoid duplicate discovery. For a custom configuration root, use the location your harness scans.
+
+**Windows · PowerShell**
 
 ```powershell
-git clone https://github.com/githubxrw/Forma.git "$HOME\.codex\skills\forma"
-Set-Location "$HOME\.codex\skills\forma"
+$relative = Read-Host "Skill path from the table"
+$dest = Join-Path $HOME $relative
+git clone https://github.com/githubxrw/Forma.git "$dest"
+if ($LASTEXITCODE -ne 0) { throw "Clone failed" }
+Set-Location -LiteralPath $dest
 npm.cmd ci
 npm.cmd run build
-node bin/forma.mjs doctor
 ```
 
-**macOS / Linux**
+**Linux · Bash / macOS · zsh**
 
 ```bash
-git clone https://github.com/githubxrw/Forma.git ~/.codex/skills/forma
-cd ~/.codex/skills/forma
-npm ci
-npm run build
-node bin/forma.mjs doctor
+printf 'Skill path from the table: '
+read -r relative
+dest="$HOME/$relative"
+git clone https://github.com/githubxrw/Forma.git "$dest" &&
+  cd "$dest" &&
+  npm ci &&
+  npm run build
 ```
 
-打开新的 Codex 会话，输入 `$forma` 检查发现情况。自定义了技能目录的用户请替换上面的路径。目录已存在时直接看[更新](#更新)。
+### Linux browsers and fonts
 
-### 选项 B · 只使用独立工具
+Forma searches PATH for Chrome, Chromium, Edge and Brave, then checks common locations and Playwright's Chromium. Headless rendering works without a desktop. To download Chromium, run `npx playwright install chromium` in the Forma directory. On supported Ubuntu and Debian systems missing shared libraries, `npx playwright install --with-deps chromium` installs system packages and may require administrator privileges. Install CJK fonts such as `fonts-noto-cjk` for Chinese labels.
 
-在自己的项目目录执行以下命令，无需改动全局配置。
+On WSL, build on the same side as your harness. Keep Linux and Windows dependencies separate. Start a new session after building.
 
-```bash
-git clone https://github.com/githubxrw/Forma.git forma
-cd forma
-npm ci
-npm run build
-node bin/forma.mjs doctor
-```
+## Usage
 
-### 验证安装
+### Ask your assistant
 
-以下命令均在 Forma 根目录运行。`doctor` 应返回 Node 版本和浏览器路径。执行一次实际渲染以确认浏览器能够启动。
-
-```bash
-node bin/forma.mjs validate examples/matrix.json
-node bin/forma.mjs finalize examples/matrix.json matrix.html
-```
-
-看到 `valid` 和 `"checked":true` 后，双击打开生成的 `matrix.html`。这里的检查表示浏览器已加载页面，数学结论和视觉质量仍需结合具体示例核对。
-
-## 使用
-
-### 在对话中提问
+Use `/forma` in Claude Code or `$forma` in Codex. In other harnesses, name Forma in your request. Automatic selection and inline display depend on the host.
 
 ```text
-$forma 用动画演示矩阵乘法，算完第一个结果格后停下。
-$forma 比较学习率 0.2 和 0.8，展示 x² 从 x=3 出发的第一步。
-$forma 用一张静态图说明向量投影，直接显示在对话里。
+Use Forma to animate matrix multiplication. Pause after the first result cell.
+Use Forma to compare learning rates 0.2 and 0.8 on x² starting at x = 3.
+Use Forma to explain vector projection in one static figure, inline.
 ```
 
-支持隐式调用的宿主也可直接提问。希望在简单问答中预加载教学规则时，可先审阅 [核心指令](references/core.md)，再把这一段合并到自己的全局规则中，保留其他已有内容。安装命令不会自动修改全局规则。宿主能否内联显示图片取决于其工具能力。
+For optional automatic routing, review [the core instructions](references/core.md) before incorporating them into your host rules. Keep existing instructions intact. Installation does not edit global settings.
 
-### 在实验中操作
+### Explore a lesson
 
-- **分步学习**：用左右方向键或上一步、下一步导航。点击右侧阶段或编号定位推导，点击结果格查看其来源。
-- **控制节奏**：点击播放、暂停或重看，调节倍速。矩阵默认完成一个格子后停下，勾选连续播放可继续计算。
-- **对照实验**：在右侧修改乘数，按 Tab 提交。三维视图可拖动旋转、滚轮缩放、按住 Shift 拖动平移。
-- **保留进度**：实验工具支持保存、恢复和导入导出。跨设备请携带 JSON 快照。快照和 CLI 输入文件结构不同。
+- **Follow the computation.** Use the arrow keys, numbered steps or navigation buttons. Click a result cell to trace its inputs.
+- **Set the pace.** Pause, replay or adjust speed. Matrix playback stops after one cell unless continuous playback is enabled.
+- **Experiment.** Edit a factor and press Tab. In 3D, drag to rotate, scroll to zoom and Shift-drag to pan.
+- **Resume later.** Save and restore from the tools menu. Export a snapshot to switch devices. Snapshots and input JSON use different formats.
 
-### 自定义实验
+### Customize an experiment
 
-将以下内容保存为 UTF-8 文件 `my-matrix.json`。A 的列数必须与 B 的行数相同。可选的 `step` 从 0 开始，按行选择结果格。
+Save this UTF-8 file as `my-matrix.json` in the Forma directory. Columns of A must match rows of B. The optional `step` selects a zero-based output cell in row-major order. Use `lang` for English controls and supply a title and note.
 
 ```json
 {
   "type": "matrix",
-  "title": "第二行怎样参与计算？",
+  "lang": "en",
+  "title": "How does the second row contribute?",
   "A": [[2, 1], [0, 3]],
   "B": [[1, 2], [3, 4]],
   "step": 2,
-  "note": "先预测左下角的结果，再逐项检查。"
+  "note": "Predict the bottom-left entry before stepping through the products."
 }
 ```
 
@@ -119,53 +117,43 @@ node bin/forma.mjs finalize my-matrix.json my-matrix.png
 node bin/forma.mjs export my-matrix.json my-matrix.svg
 ```
 
-左下角应为 0 × 1 + 3 × 3 = 9。PNG 包含讲解，SVG 仅导出二维绘图区。已有同名输出会被覆盖。
+Open the HTML in a browser. The bottom-left entry is 0 × 1 + 3 × 3 = 9. PNG includes the explanation. SVG exports only the 2D drawing. Existing output files are overwritten.
 
-### 在 Gemini、DeepSeek 等网页对话中使用
+## Examples
 
-构建后，复制 `vendor/portable-instructions.txt` 的文本到新对话或自定义助手。让模型参照一个示例只返回单个 JSON 对象，保存后使用上面的 `finalize` 命令。网页模型无需直接访问本机文件。只复制提示词不会安装渲染器。其他宿主和可选的只读 MCP 接口见 [接入说明](references/host.md)。
+Choose an input from [examples](examples). See [schemas](schemas) for supported fields and [recipes](recipes) for teaching notes.
 
-## 示例库
-
-从 [examples](examples) 选一个 JSON 替换命令中的输入路径。各类型支持的字段见 [schemas](schemas)，讲解顺序见 [recipes](recipes)。
-
-| 领域 | 示例 |
+| Topic | Examples |
 | --- | --- |
-| 数学 | [矩阵](examples/matrix.json)、[向量](examples/vector.json)、[函数与切线](examples/function.json)、[曲面](examples/surface.json) |
-| 机器学习 | [梯度下降](examples/gradient.json)、[注意力](examples/attention.json)、[RoPE](examples/rope.json)、[图聚合](examples/graph.json) |
-| 物理、统计与调度 | [单摆](examples/simulation.json)、[均值分布](examples/distribution.json)、[车间调度](examples/schedule.json) |
-| 结构与数据 | [算法](examples/algorithm.json)、[架构](examples/architecture.json)、[概念](examples/concept.json)、[对照](examples/comparison.json)、[采样曲线](examples/custom.json) |
-| 多章节 | [组合实验](examples/lab.json) |
+| Mathematics | [Matrices](examples/matrix.json), [vectors](examples/vector.json), [tangents](examples/function.json), [surfaces](examples/surface.json) |
+| Machine learning | [Gradient descent](examples/gradient.json), [attention](examples/attention.json), [RoPE](examples/rope.json), [graph aggregation](examples/graph.json) |
+| Physics, statistics and scheduling | [Pendulum](examples/simulation.json), [sampling distributions](examples/distribution.json), [job scheduling](examples/schedule.json) |
+| Structure and data | [Algorithms](examples/algorithm.json), [architecture](examples/architecture.json), [concepts](examples/concept.json), [comparisons](examples/comparison.json), [sampled curves](examples/custom.json) |
+| Multiple chapters | [Combined lab](examples/lab.json) |
 
-## 常见问题
+## Troubleshooting
 
-**浏览器路径为 null，或者启动失败怎么办？**
-
-可以在仓库根目录执行 `npx playwright install chromium`，或把 `KV_BROWSER` 指向本机浏览器可执行文件，再运行 `doctor`。例如 PowerShell 中使用：
+**Browser launch fails.** Run `npx playwright install chromium` or point `KV_BROWSER` to an executable. On Linux use `export KV_BROWSER=/opt/google/chrome/chrome`. In PowerShell adjust the path below.
 
 ```powershell
 $env:KV_BROWSER = "C:\Program Files\Google\Chrome\Application\chrome.exe"
-node bin/forma.mjs doctor
 ```
 
-只需生成 HTML 时可运行 `node bin/forma.mjs build examples/matrix.json matrix.html`，该命令跳过浏览器检查，返回 `"checked":false`。
+To generate HTML without starting a browser, run `node bin/forma.mjs build examples/matrix.json matrix.html`. This skips browser checks and reports `"checked":false`.
 
-**缺少 vendor 文件或 npm 脚本无法执行？**
+**Missing vendor files or blocked npm scripts.** Run `npm ci` and `npm run build` from the directory containing `package.json`. Use `npm.cmd` if PowerShell blocks npm.ps1. The build regenerates bundled examples and schemas. Keep personal experiments outside those directories.
 
-确认当前目录包含 `package.json`，依次运行 `npm ci` 和 `npm run build`。Windows PowerShell 若阻止 npm.ps1，可改用 `npm.cmd`。构建会从目录脚本重新生成内置示例和规范，请将个人实验另存到仓库之外。
+## Updates
 
-## 更新
-
-仅对 Git 克隆的安装目录执行以下命令。若本地有修改，请先保存。手动复制或 ZIP 安装的用户可在新目录重新安装并验证，再迁移个人实验。
+Save local edits before updating a Git installation. For ZIP or copied installations, build in a fresh directory and migrate your own experiments separately.
 
 ```bash
 git pull --ff-only
 npm ci
 npm run build
-node bin/forma.mjs doctor
 ```
 
-## 开发与验证
+## Development
 
 ```bash
 npm test
@@ -174,19 +162,4 @@ node tests/reading.mjs test-output
 node bin/forma.mjs benchmark examples/surface.json test-output/surface.html 60
 ```
 
-先运行基础测试以创建输出目录。模型评估需要另备会话记录。详见 [测试说明](references/evaluation.md)、[动画编排](references/story.md) 和 [第三方依赖声明](THIRD_PARTY_NOTICES.md)。
-
-## English quick start
-
-Clone the repository, install Node.js 22+ and use Chrome, Edge or Chromium. To use Forma as a Codex skill, clone into `~/.codex/skills/forma` instead of a project folder. Start a new session and invoke `$forma` after building.
-
-```bash
-git clone https://github.com/githubxrw/Forma.git forma
-cd forma
-npm ci
-npm run build
-node bin/forma.mjs doctor
-node bin/forma.mjs finalize examples/matrix.json matrix.html
-```
-
-Open the standalone HTML locally. Click a result cell to trace its factors, edit a value, or scrub the timeline. Use `npx playwright install chromium` if no supported browser is available. For a static figure, use a PNG output path. Browse [examples](examples) for all supported types.
+Run the fixture suite first to create the output directory. Model evaluation needs separate session logs. See [evaluation](references/evaluation.md), [animation design](references/story.md) and [dependency notices](THIRD_PARTY_NOTICES.md).

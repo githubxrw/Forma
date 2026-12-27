@@ -1,8 +1,20 @@
 import fs from 'node:fs'
 import {chromium} from 'playwright'
 import {pathToFileURL} from 'node:url'
-export const exe=[process.env.KV_BROWSER,'C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','/usr/bin/google-chrome','/usr/bin/chromium','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',chromium.executablePath()].find(x=>x&&fs.existsSync(x))
-export const launch=()=>chromium.launch({executablePath:exe,headless:true})
+import path from 'node:path'
+import os from 'node:os'
+export function findBrowser(env=process.env,platform=process.platform){
+ const linux=['google-chrome-stable','google-chrome','chromium','chromium-browser','microsoft-edge-stable','microsoft-edge','brave-browser']
+ const dirs=(env.PATH||'').split(path.delimiter).filter(x=>path.isAbsolute(x))
+ const names=platform==='win32'?['chrome.exe','msedge.exe','chromium.exe']:linux
+ const locations=platform==='win32'?[env.PROGRAMFILES,env['PROGRAMFILES(X86)'],env.LOCALAPPDATA,'C:/Program Files','C:/Program Files (x86)'].filter(Boolean).flatMap(x=>['Google/Chrome/Application/chrome.exe','Microsoft/Edge/Application/msedge.exe'].map(p=>path.join(x,p))):platform==='darwin'?['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/Applications/Chromium.app/Contents/MacOS/Chromium']:['/opt/google/chrome/chrome','/snap/bin/chromium',...linux.map(x=>'/usr/bin/'+x)]
+ const valid=p=>{try{if(!p||!fs.statSync(p).isFile())return false;fs.accessSync(p,fs.constants.X_OK);return true}catch{return false}}
+ const explicit=env.KV_BROWSER?.replace(/^~[/]/,os.homedir()+'/')
+ if(explicit&&!valid(explicit))throw Error('KV_BROWSER must point to an executable browser: '+explicit)
+ return explicit||[...dirs.flatMap(x=>names.map(n=>path.join(x,n))),...locations,chromium.executablePath()].find(valid)
+}
+export const exe=findBrowser()
+export const launch=()=>{if(!exe)throw Error('Set KV_BROWSER or run npx playwright install chromium');return chromium.launch({executablePath:exe,headless:true})}
 export async function load(browser,file,still=false){
  let page=await browser.newPage({viewport:{width:1200,height:850}}),errors=[]
  page.on('pageerror',e=>errors.push(e.message))
