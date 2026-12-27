@@ -1,0 +1,14 @@
+{
+  "type": "architecture",
+  "title": "Transformer 解码器",
+  "labels": [
+    "Token",
+    "Embedding",
+    "Masked attention",
+    "Add & Norm",
+    "FFN",
+    "Add & Norm",
+    "Logits"
+  ],
+  "note": "沿主路径查看张量流。此处展示单个后归一化块的主路径，省略残差支线与重复层。"
+}

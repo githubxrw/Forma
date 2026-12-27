@@ -1,0 +1,7 @@
+{
+  "type": "simulation",
+  "title": "小角度单摆",
+  "length": 1,
+  "amplitude": 10,
+  "note": "忽略阻力，采用小角度近似。摆长变为四倍时，周期变为两倍。"
+}

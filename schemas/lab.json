@@ -1,0 +1,1854 @@
+{
+  "type": "object",
+  "required": [
+    "type",
+    "title",
+    "views"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "const": "lab"
+    },
+    "views": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "title",
+              "a",
+              "b"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "vector"
+              },
+              "a": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -1000,
+                  "maximum": 1000
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "b": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -1000,
+                  "maximum": 1000
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "formula": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 280
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "lang": {
+                "enum": [
+                  "zh",
+                  "en"
+                ]
+              },
+              "step": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "theme": {
+                "enum": [
+                  "auto",
+                  "dark",
+                  "light"
+                ]
+              },
+              "quality": {
+                "enum": [
+                  "auto",
+                  "fast",
+                  "balanced",
+                  "high"
+                ]
+              },
+              "mode": {
+                "enum": [
+                  "intuition",
+                  "principle",
+                  "experiment",
+                  "engineering",
+                  "research"
+                ]
+              },
+              "layout": {
+                "enum": [
+                  "reading",
+                  "focus",
+                  "article",
+                  "linked",
+                  "compare",
+                  "slides"
+                ]
+              },
+              "seed": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 999999
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "title",
+              "alpha"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "surface"
+              },
+              "alpha": {
+                "type": "number",
+                "minimum": -1,
+                "maximum": 1
+              },
+              "formula": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 280
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "lang": {
+                "enum": [
+                  "zh",
+                  "en"
+                ]
+              },
+              "step": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "theme": {
+                "enum": [
+                  "auto",
+                  "dark",
+                  "light"
+                ]
+              },
+              "quality": {
+                "enum": [
+                  "auto",
+                  "fast",
+                  "balanced",
+                  "high"
+                ]
+              },
+              "mode": {
+                "enum": [
+                  "intuition",
+                  "principle",
+                  "experiment",
+                  "engineering",
+                  "research"
+                ]
+              },
+              "layout": {
+                "enum": [
+                  "reading",
+                  "focus",
+                  "article",
+                  "linked",
+                  "compare",
+                  "slides"
+                ]
+              },
+              "seed": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 999999
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "title",
+              "coeff",
+              "x"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "function"
+              },
+              "coeff": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -1000,
+                  "maximum": 1000
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "x": {
+                "type": "number",
+                "minimum": -4,
+                "maximum": 4
+              },
+              "formula": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 280
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "lang": {
+                "enum": [
+                  "zh",
+                  "en"
+                ]
+              },
+              "step": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "theme": {
+                "enum": [
+                  "auto",
+                  "dark",
+                  "light"
+                ]
+              },
+              "quality": {
+                "enum": [
+                  "auto",
+                  "fast",
+                  "balanced",
+                  "high"
+                ]
+              },
+              "mode": {
+                "enum": [
+                  "intuition",
+                  "principle",
+                  "experiment",
+                  "engineering",
+                  "research"
+                ]
+              },
+              "layout": {
+                "enum": [
+                  "reading",
+                  "focus",
+                  "article",
+                  "linked",
+                  "compare",
+                  "slides"
+                ]
+              },
+              "seed": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 999999
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "title",
+              "rate",
+              "other",
+              "start"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "gradient"
+              },
+              "rate": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1.2
+              },
+              "other": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1.2
+              },
+              "start": {
+                "type": "number",
+                "minimum": -4,
+                "maximum": 4
+              },
+              "formula": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 280
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "lang": {
+                "enum": [
+                  "zh",
+                  "en"
+                ]
+              },
+              "step": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "theme": {
+                "enum": [
+                  "auto",
+                  "dark",
+                  "light"
+                ]
+              },
+              "quality": {
+                "enum": [
+                  "auto",
+                  "fast",
+                  "balanced",
+                  "high"
+                ]
+              },
+              "mode": {
+                "enum": [
+                  "intuition",
+                  "principle",
+                  "experiment",
+                  "engineering",
+                  "research"
+                ]
+              },
+              "layout": {
+                "enum": [
+                  "reading",
+                  "focus",
+                  "article",
+                  "linked",
+                  "compare",
+                  "slides"
+                ]
+              },
+              "seed": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 999999
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "title",
+              "A",
+              "B"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "matrix"
+              },
+              "A": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -1000,
+                    "maximum": 1000
+                  },
+                  "minItems": 1,
+                  "maxItems": 7
+                },
+                "minItems": 1,
+                "maxItems": 7
+              },
+              "B": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -1000,
+                    "maximum": 1000
+                  },
+                  "minItems": 1,
+                  "maxItems": 7
+                },
+                "minItems": 1,
+                "maxItems": 7
+              },
+              "formula": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 280
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "lang": {
+                "enum": [
+                  "zh",
+                  "en"
+                ]
+              },
+              "step": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "theme": {
+                "enum": [
+                  "auto",
+                  "dark",
+                  "light"
+                ]
+              },
+              "quality": {
+                "enum": [
+                  "auto",
+                  "fast",
+                  "balanced",
+                  "high"
+                ]
+              },
+              "mode": {
+                "enum": [
+                  "intuition",
+                  "principle",
+                  "experiment",
+                  "engineering",
+                  "research"
+                ]
+              },
+              "layout": {
+                "enum": [
+                  "reading",
+                  "focus",
+                  "article",
+                  "linked",
+                  "compare",
+                  "slides"
+                ]
+              },
+              "seed": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 999999
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "title",
+              "Q",
+              "K",
+              "V",
+              "T"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "attention"
+              },
+              "Q": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -1000,
+                    "maximum": 1000
+                  },
+                  "minItems": 1,
+                  "maxItems": 7
+                },
+                "minItems": 1,
+                "maxItems": 7
+              },
+              "K": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -1000,
+                    "maximum": 1000
+                  },
+                  "minItems": 1,
+                  "maxItems": 7
+                },
+                "minItems": 1,
+                "maxItems": 7
+              },
+              "V": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -1000,
+                    "maximum": 1000
+                  },
+                  "minItems": 1,
+                  "maxItems": 7
+                },
+                "minItems": 1,
+                "maxItems": 7
+              },
+              "T": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 5
+              },
+              "formula": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 280
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "lang": {
+                "enum": [
+                  "zh",
+                  "en"
+                ]
+              },
+              "step": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "theme": {
+                "enum": [
+                  "auto",
+                  "dark",
+                  "light"
+                ]
+              },
+              "quality": {
+                "enum": [
+                  "auto",
+                  "fast",
+                  "balanced",
+                  "high"
+                ]
+              },
+              "mode": {
+                "enum": [
+                  "intuition",
+                  "principle",
+                  "experiment",
+                  "engineering",
+                  "research"
+                ]
+              },
+              "layout": {
+                "enum": [
+                  "reading",
+                  "focus",
+                  "article",
+                  "linked",
+                  "compare",
+                  "slides"
+                ]
+              },
+              "seed": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 999999
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "title",
+              "m",
+              "n",
+              "freq"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "rope"
+              },
+              "m": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 200
+              },
+              "n": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 200
+              },
+              "freq": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 3
+                },
+                "minItems": 2,
+                "maxItems": 4
+              },
+              "formula": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 280
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "lang": {
+                "enum": [
+                  "zh",
+                  "en"
+                ]
+              },
+              "step": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "theme": {
+                "enum": [
+                  "auto",
+                  "dark",
+                  "light"
+                ]
+              },
+              "quality": {
+                "enum": [
+                  "auto",
+                  "fast",
+                  "balanced",
+                  "high"
+                ]
+              },
+              "mode": {
+                "enum": [
+                  "intuition",
+                  "principle",
+                  "experiment",
+                  "engineering",
+                  "research"
+                ]
+              },
+              "layout": {
+                "enum": [
+                  "reading",
+                  "focus",
+                  "article",
+                  "linked",
+                  "compare",
+                  "slides"
+                ]
+              },
+              "seed": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 999999
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "title",
+              "labels",
+              "edges",
+              "values"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "graph"
+              },
+              "labels": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 18
+                },
+                "minItems": 2,
+                "maxItems": 9
+              },
+              "edges": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 8
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "minItems": 1,
+                "maxItems": 20
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -1000,
+                  "maximum": 1000
+                },
+                "minItems": 2,
+                "maxItems": 9
+              },
+              "formula": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 280
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "lang": {
+                "enum": [
+                  "zh",
+                  "en"
+                ]
+              },
+              "step": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "theme": {
+                "enum": [
+                  "auto",
+                  "dark",
+                  "light"
+                ]
+              },
+              "quality": {
+                "enum": [
+                  "auto",
+                  "fast",
+                  "balanced",
+                  "high"
+                ]
+              },
+              "mode": {
+                "enum": [
+                  "intuition",
+                  "principle",
+                  "experiment",
+                  "engineering",
+                  "research"
+                ]
+              },
+              "layout": {
+                "enum": [
+                  "reading",
+                  "focus",
+                  "article",
+                  "linked",
+                  "compare",
+                  "slides"
+                ]
+              },
+              "seed": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 999999
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "title",
+              "labels"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "architecture"
+              },
+              "labels": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 18
+                },
+                "minItems": 2,
+                "maxItems": 9
+              },
+              "formula": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 280
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "lang": {
+                "enum": [
+                  "zh",
+                  "en"
+                ]
+              },
+              "step": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "theme": {
+                "enum": [
+                  "auto",
+                  "dark",
+                  "light"
+                ]
+              },
+              "quality": {
+                "enum": [
+                  "auto",
+                  "fast",
+                  "balanced",
+                  "high"
+                ]
+              },
+              "mode": {
+                "enum": [
+                  "intuition",
+                  "principle",
+                  "experiment",
+                  "engineering",
+                  "research"
+                ]
+              },
+              "layout": {
+                "enum": [
+                  "reading",
+                  "focus",
+                  "article",
+                  "linked",
+                  "compare",
+                  "slides"
+                ]
+              },
+              "seed": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 999999
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "title",
+              "labels"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "algorithm"
+              },
+              "labels": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 18
+                },
+                "minItems": 2,
+                "maxItems": 9
+              },
+              "formula": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 280
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "lang": {
+                "enum": [
+                  "zh",
+                  "en"
+                ]
+              },
+              "step": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "theme": {
+                "enum": [
+                  "auto",
+                  "dark",
+                  "light"
+                ]
+              },
+              "quality": {
+                "enum": [
+                  "auto",
+                  "fast",
+                  "balanced",
+                  "high"
+                ]
+              },
+              "mode": {
+                "enum": [
+                  "intuition",
+                  "principle",
+                  "experiment",
+                  "engineering",
+                  "research"
+                ]
+              },
+              "layout": {
+                "enum": [
+                  "reading",
+                  "focus",
+                  "article",
+                  "linked",
+                  "compare",
+                  "slides"
+                ]
+              },
+              "seed": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 999999
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "title",
+              "labels"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "concept"
+              },
+              "labels": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 18
+                },
+                "minItems": 2,
+                "maxItems": 9
+              },
+              "formula": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 280
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "lang": {
+                "enum": [
+                  "zh",
+                  "en"
+                ]
+              },
+              "step": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "theme": {
+                "enum": [
+                  "auto",
+                  "dark",
+                  "light"
+                ]
+              },
+              "quality": {
+                "enum": [
+                  "auto",
+                  "fast",
+                  "balanced",
+                  "high"
+                ]
+              },
+              "mode": {
+                "enum": [
+                  "intuition",
+                  "principle",
+                  "experiment",
+                  "engineering",
+                  "research"
+                ]
+              },
+              "layout": {
+                "enum": [
+                  "reading",
+                  "focus",
+                  "article",
+                  "linked",
+                  "compare",
+                  "slides"
+                ]
+              },
+              "seed": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 999999
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "title",
+              "size",
+              "count"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "distribution"
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 10000
+              },
+              "formula": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 280
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "lang": {
+                "enum": [
+                  "zh",
+                  "en"
+                ]
+              },
+              "step": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "theme": {
+                "enum": [
+                  "auto",
+                  "dark",
+                  "light"
+                ]
+              },
+              "quality": {
+                "enum": [
+                  "auto",
+                  "fast",
+                  "balanced",
+                  "high"
+                ]
+              },
+              "mode": {
+                "enum": [
+                  "intuition",
+                  "principle",
+                  "experiment",
+                  "engineering",
+                  "research"
+                ]
+              },
+              "layout": {
+                "enum": [
+                  "reading",
+                  "focus",
+                  "article",
+                  "linked",
+                  "compare",
+                  "slides"
+                ]
+              },
+              "seed": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 999999
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "title",
+              "length",
+              "amplitude"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "simulation"
+              },
+              "length": {
+                "type": "number",
+                "minimum": 0.2,
+                "maximum": 4
+              },
+              "amplitude": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 15
+              },
+              "formula": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 280
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "lang": {
+                "enum": [
+                  "zh",
+                  "en"
+                ]
+              },
+              "step": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "theme": {
+                "enum": [
+                  "auto",
+                  "dark",
+                  "light"
+                ]
+              },
+              "quality": {
+                "enum": [
+                  "auto",
+                  "fast",
+                  "balanced",
+                  "high"
+                ]
+              },
+              "mode": {
+                "enum": [
+                  "intuition",
+                  "principle",
+                  "experiment",
+                  "engineering",
+                  "research"
+                ]
+              },
+              "layout": {
+                "enum": [
+                  "reading",
+                  "focus",
+                  "article",
+                  "linked",
+                  "compare",
+                  "slides"
+                ]
+              },
+              "seed": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 999999
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "title",
+              "labels",
+              "left",
+              "right",
+              "series"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "comparison"
+              },
+              "labels": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 18
+                },
+                "minItems": 2,
+                "maxItems": 9
+              },
+              "left": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "minItems": 2,
+                "maxItems": 9
+              },
+              "right": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "minItems": 2,
+                "maxItems": 9
+              },
+              "series": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "formula": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 280
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "lang": {
+                "enum": [
+                  "zh",
+                  "en"
+                ]
+              },
+              "step": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "theme": {
+                "enum": [
+                  "auto",
+                  "dark",
+                  "light"
+                ]
+              },
+              "quality": {
+                "enum": [
+                  "auto",
+                  "fast",
+                  "balanced",
+                  "high"
+                ]
+              },
+              "mode": {
+                "enum": [
+                  "intuition",
+                  "principle",
+                  "experiment",
+                  "engineering",
+                  "research"
+                ]
+              },
+              "layout": {
+                "enum": [
+                  "reading",
+                  "focus",
+                  "article",
+                  "linked",
+                  "compare",
+                  "slides"
+                ]
+              },
+              "seed": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 999999
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "title",
+              "points"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "custom"
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -1000,
+                    "maximum": 1000
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "minItems": 2,
+                "maxItems": 2000
+              },
+              "formula": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 280
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "lang": {
+                "enum": [
+                  "zh",
+                  "en"
+                ]
+              },
+              "step": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "theme": {
+                "enum": [
+                  "auto",
+                  "dark",
+                  "light"
+                ]
+              },
+              "quality": {
+                "enum": [
+                  "auto",
+                  "fast",
+                  "balanced",
+                  "high"
+                ]
+              },
+              "mode": {
+                "enum": [
+                  "intuition",
+                  "principle",
+                  "experiment",
+                  "engineering",
+                  "research"
+                ]
+              },
+              "layout": {
+                "enum": [
+                  "reading",
+                  "focus",
+                  "article",
+                  "linked",
+                  "compare",
+                  "slides"
+                ]
+              },
+              "seed": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 999999
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "title",
+              "jobs"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "schedule"
+              },
+              "jobs": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": 0.1,
+                      "maximum": 100
+                    },
+                    "minItems": 2,
+                    "maxItems": 5
+                  },
+                  "minItems": 1,
+                  "maxItems": 4
+                },
+                "minItems": 1,
+                "maxItems": 4
+              },
+              "formula": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 280
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "lang": {
+                "enum": [
+                  "zh",
+                  "en"
+                ]
+              },
+              "step": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "theme": {
+                "enum": [
+                  "auto",
+                  "dark",
+                  "light"
+                ]
+              },
+              "quality": {
+                "enum": [
+                  "auto",
+                  "fast",
+                  "balanced",
+                  "high"
+                ]
+              },
+              "mode": {
+                "enum": [
+                  "intuition",
+                  "principle",
+                  "experiment",
+                  "engineering",
+                  "research"
+                ]
+              },
+              "layout": {
+                "enum": [
+                  "reading",
+                  "focus",
+                  "article",
+                  "linked",
+                  "compare",
+                  "slides"
+                ]
+              },
+              "seed": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 999999
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 2,
+      "maxItems": 8
+    },
+    "formula": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 280
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "lang": {
+      "enum": [
+        "zh",
+        "en"
+      ]
+    },
+    "step": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "theme": {
+      "enum": [
+        "auto",
+        "dark",
+        "light"
+      ]
+    },
+    "quality": {
+      "enum": [
+        "auto",
+        "fast",
+        "balanced",
+        "high"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "intuition",
+        "principle",
+        "experiment",
+        "engineering",
+        "research"
+      ]
+    },
+    "layout": {
+      "enum": [
+        "reading",
+        "focus",
+        "article",
+        "linked",
+        "compare",
+        "slides"
+      ]
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 999999
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    }
+  }
+}
